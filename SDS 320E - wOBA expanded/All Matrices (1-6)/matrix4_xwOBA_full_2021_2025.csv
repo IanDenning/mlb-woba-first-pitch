@@ -1,0 +1,17 @@
+"Variable","r","r_squared","p_value","n"
+"barrel_batted_rate",0.715,0.511,0,670
+"exit_velocity_avg",0.703,0.494,0,670
+"hard_hit_percent",0.669,0.448,0,670
+"f_strike_percent",-0.341,0.116,0,670
+"sweet_spot_percent",0.316,0.1,0,670
+"flyballs_percent",0.315,0.099,0,670
+"groundballs_percent",-0.222,0.049,0,670
+"popups_percent",-0.191,0.037,0,670
+"swing_percent",-0.166,0.028,0,670
+"whiff_percent",0.159,0.025,0,670
+"launch_angle_avg",0.124,0.015,0.0013,670
+"opposite_percent",-0.123,0.015,0.0014,670
+"pull_percent",0.112,0.013,0.0037,670
+"linedrives_percent",0.086,0.007,0.0266,670
+"straightaway_percent",-0.046,0.002,0.2299,670
+"k_percent",0.014,0,0.725,670
