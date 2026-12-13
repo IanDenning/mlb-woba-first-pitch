@@ -4,7 +4,7 @@ Does swinging at the first pitch help or hurt a hitter? This project started as 
 
 **Ian Denning** · Built in R
 
-📄 **[Read the full write-up (PDF)](reports/portfolio_article.pdf)**
+**[Read the full write-up (PDF)](reports/portfolio_article.pdf)**
 
 ---
 
