@@ -1,3 +1,24 @@
+# ============================================================
+# Part 2: wOBA and xwOBA by ball-strike count
+# Author:  Ian Denning
+# Project: To Take or Not to Take (MLB first-pitch decisions & wOBA)
+#
+# Reshapes the 12-count table to long format, then charts mean wOBA,
+# xwOBA and their gap by count (hitters with 25+ PA in that count).
+#
+# Inputs:
+#   data/raw/woba_by_count_2021_2025_wide.csv
+# Outputs:
+#   data/processed/woba_by_count_long.csv
+#   data/processed/pa_summary_by_count.csv
+#   figures/part2_counts_and_skills/barchart_*.png
+# Run from the project root (open mlb-woba-first-pitch.Rproj).
+# ============================================================
+
+library(readr)
+library(ggplot2)
+wOBA_All_Counts <- read_csv("data/raw/woba_by_count_2021_2025_wide.csv", show_col_types = FALSE)
+
 library(dplyr)
 library(tidyr)
 
@@ -24,7 +45,7 @@ wOBA_Long <- bind_rows(long_list)
 wOBA_Long$pa <- as.numeric(gsub(",", "", wOBA_Long$pa))
 
 # ── Step 3: Export long format to CSV ─────────────────────────────────────────
-write.csv(wOBA_Long, "wOBA_All_Counts_Long.csv", row.names = FALSE)
+write.csv(wOBA_Long, "data/processed/woba_by_count_long.csv", row.names = FALSE)
 cat("Long format CSV exported.\n")
 
 # ── Step 4: PA summary statistics by count ────────────────────────────────────
@@ -46,7 +67,7 @@ pa_summary <- wOBA_Long %>%
 print(pa_summary)
 
 # ── Export PA summary to CSV ───────────────────────────────────────────────────
-write.csv(pa_summary, "pa_summary_by_count.csv", row.names = FALSE)
+write.csv(pa_summary, "data/processed/pa_summary_by_count.csv", row.names = FALSE)
 cat("PA summary CSV exported.\n")
 
 # Create the wOBA Bar Charts
@@ -84,7 +105,7 @@ p_woba <- ggplot(count_summary, aes(x = count, y = mean_woba)) +
   theme(plot.subtitle = element_text(size = 9, color = "gray40"))
 
 print(p_woba)
-ggsave("barchart_wOBA_by_count.png", plot = p_woba, width = 10, height = 6, dpi = 300)
+ggsave("figures/part2_counts_and_skills/barchart_wOBA_by_count.png", plot = p_woba, width = 10, height = 6, dpi = 300)
 
 # ── Bar chart: mean xwOBA by count ────────────────────────────────────────────
 p_xwoba <- ggplot(count_summary, aes(x = count, y = mean_xwoba)) +
@@ -101,7 +122,7 @@ p_xwoba <- ggplot(count_summary, aes(x = count, y = mean_xwoba)) +
   theme(plot.subtitle = element_text(size = 9, color = "gray40"))
 
 print(p_xwoba)
-ggsave("barchart_xwOBA_by_count.png", plot = p_xwoba, width = 10, height = 6, dpi = 300)
+ggsave("figures/part2_counts_and_skills/barchart_xwOBA_by_count.png", plot = p_xwoba, width = 10, height = 6, dpi = 300)
 
 # ── Bar chart: mean wobadiff by count ─────────────────────────────────────────
 count_summary$mean_wobadiff <- round(count_summary$mean_woba - count_summary$mean_xwoba, 3)
@@ -127,7 +148,7 @@ p_diff <- ggplot(count_summary, aes(x = count, y = mean_wobadiff,
   theme(plot.subtitle = element_text(size = 9, color = "gray40"))
 
 print(p_diff)
-ggsave("barchart_wobadiff_by_count.png", plot = p_diff, width = 10, height = 6, dpi = 300)
+ggsave("figures/part2_counts_and_skills/barchart_wobadiff_by_count.png", plot = p_diff, width = 10, height = 6, dpi = 300)
 
 cat("\nAll 3 count bar charts exported as PNG.\n")
 

@@ -1,3 +1,22 @@
+# ============================================================
+# Part 2: the cost of chasing
+# Author:  Ian Denning
+# Project: To Take or Not to Take (MLB first-pitch decisions & wOBA)
+#
+# Shadow-zone chase rate when ahead in the count vs. wOBA diff and wOBA
+# (hitters with 100+ shadow-zone pitches), plus Soto/Ohtani counterfactuals.
+#
+# Inputs:
+#   data/raw/shadow_zone_chase_hitter_ahead_2021_2025.csv
+# Outputs:
+#   figures/part2_counts_and_skills/slr_shadow_*.png
+# Run from the project root (open mlb-woba-first-pitch.Rproj).
+# ============================================================
+
+library(readr)
+library(dplyr)
+ShadowZone_HitterAhead <- read_csv("data/raw/shadow_zone_chase_hitter_ahead_2021_2025.csv", show_col_types = FALSE)
+
 ShadowZone_HitterAhead |>
   filter(!is.na(chase_rate_ahead)) |>
   summarise(
@@ -81,10 +100,10 @@ plot_qq
 plot_resid
 
 # Export as PNG
-ggsave("slr_shadow_chase_scatter.png",   plot = plot_scatter, width = 8, height = 6, dpi = 300)
-ggsave("slr_shadow_chase_histogram.png", plot = plot_hist,    width = 8, height = 6, dpi = 300)
-ggsave("slr_shadow_chase_qq.png",        plot = plot_qq,      width = 8, height = 6, dpi = 300)
-ggsave("slr_shadow_chase_residuals.png", plot = plot_resid,   width = 8, height = 6, dpi = 300)
+ggsave("figures/part2_counts_and_skills/slr_shadow_chase_scatter.png",   plot = plot_scatter, width = 8, height = 6, dpi = 300)
+ggsave("figures/part2_counts_and_skills/slr_shadow_chase_histogram.png", plot = plot_hist,    width = 8, height = 6, dpi = 300)
+ggsave("figures/part2_counts_and_skills/slr_shadow_chase_qq.png",        plot = plot_qq,      width = 8, height = 6, dpi = 300)
+ggsave("figures/part2_counts_and_skills/slr_shadow_chase_residuals.png", plot = plot_resid,   width = 8, height = 6, dpi = 300)
 
 # Regression summary
 summary(slr_shadow)
@@ -157,10 +176,10 @@ plot_qq_woba
 plot_resid_woba
 
 # Export as PNG
-ggsave("slr_shadow_woba_scatter.png",   plot = plot_scatter_woba, width = 8, height = 6, dpi = 300)
-ggsave("slr_shadow_woba_histogram.png", plot = plot_hist_woba,    width = 8, height = 6, dpi = 300)
-ggsave("slr_shadow_woba_qq.png",        plot = plot_qq_woba,      width = 8, height = 6, dpi = 300)
-ggsave("slr_shadow_woba_residuals.png", plot = plot_resid_woba,   width = 8, height = 6, dpi = 300)
+ggsave("figures/part2_counts_and_skills/slr_shadow_woba_scatter.png",   plot = plot_scatter_woba, width = 8, height = 6, dpi = 300)
+ggsave("figures/part2_counts_and_skills/slr_shadow_woba_histogram.png", plot = plot_hist_woba,    width = 8, height = 6, dpi = 300)
+ggsave("figures/part2_counts_and_skills/slr_shadow_woba_qq.png",        plot = plot_qq_woba,      width = 8, height = 6, dpi = 300)
+ggsave("figures/part2_counts_and_skills/slr_shadow_woba_residuals.png", plot = plot_resid_woba,   width = 8, height = 6, dpi = 300)
 
 # Regression summary
 summary(slr_shadow_woba)

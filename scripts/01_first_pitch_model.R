@@ -1,3 +1,21 @@
+# ============================================================
+# Part 1: first-pitch swing rate & strike rate vs. wOBA (SDS 320E class project)
+# Author:  Ian Denning
+# Project: To Take or Not to Take (MLB first-pitch decisions & wOBA)
+#
+# 2025 hitters with 400+ PA. Multiple regression:
+# wOBA ~ FP_Swing_PCT + FPK_Median, assumption checks, counterfactuals.
+#
+# Inputs:
+#   data/raw/first_pitch_2025.csv
+# Outputs:
+#   plots in viewer (saved versions in figures/part1_first_pitch/)
+# Run from the project root (open mlb-woba-first-pitch.Rproj).
+# ============================================================
+
+library(readr)
+wOBA <- read_csv("data/raw/first_pitch_2025.csv", show_col_types = FALSE)
+
 # Marginal Distribution for Response Variable (wOBA)
 hist(wOBA$wOBA,
      main = "Distribution of wOBA for MLB Hitters 2025

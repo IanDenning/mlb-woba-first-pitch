@@ -1,3 +1,22 @@
+# ============================================================
+# Part 2: what predicts wOBA? Six correlation matrices + top predictors
+# Author:  Ian Denning
+# Project: To Take or Not to Take (MLB first-pitch decisions & wOBA)
+#
+# Qualified hitters 2021-2025. wOBA and xwOBA vs. batted-ball and swing metrics,
+# split before/after the 2023 pitch clock & shift ban.
+#
+# Inputs:
+#   data/raw/qualified_hitters_2021_2025.csv
+# Outputs:
+#   data/processed/correlation_matrices/matrix1-6_*.csv
+#   figures/part2_counts_and_skills/slr_*_wOBA.png
+# Run from the project root (open mlb-woba-first-pitch.Rproj).
+# ============================================================
+
+library(readr)
+wOBA_Matrix <- read_csv("data/raw/qualified_hitters_2021_2025.csv", show_col_types = FALSE)
+
 library(dplyr)
 
 # ── Helper: compute correlations of all predictors vs a response ──────────────
@@ -119,7 +138,7 @@ p1 <- ggplot(full, aes(x = barrel_batted_rate, y = woba)) +
   theme_minimal()
 
 print(p1)
-ggsave("slr_barrel_rate_wOBA.png", plot = p1, width = 8, height = 6, dpi = 300)
+ggsave("figures/part2_counts_and_skills/slr_barrel_rate_wOBA.png", plot = p1, width = 8, height = 6, dpi = 300)
 
 # ── 2. Exit Velocity vs wOBA ──────────────────────────────────────────────────
 slr_ev <- lm(woba ~ exit_velocity_avg, data = full)
@@ -141,7 +160,7 @@ p2 <- ggplot(full, aes(x = exit_velocity_avg, y = woba)) +
   theme_minimal()
 
 print(p2)
-ggsave("slr_exit_velocity_wOBA.png", plot = p2, width = 8, height = 6, dpi = 300)
+ggsave("figures/part2_counts_and_skills/slr_exit_velocity_wOBA.png", plot = p2, width = 8, height = 6, dpi = 300)
 
 # ── 3. Hard Hit % vs wOBA ─────────────────────────────────────────────────────
 slr_hh <- lm(woba ~ hard_hit_percent, data = full)
@@ -163,7 +182,7 @@ p3 <- ggplot(full, aes(x = hard_hit_percent, y = woba)) +
   theme_minimal()
 
 print(p3)
-ggsave("slr_hard_hit_wOBA.png", plot = p3, width = 8, height = 6, dpi = 300)
+ggsave("figures/part2_counts_and_skills/slr_hard_hit_wOBA.png", plot = p3, width = 8, height = 6, dpi = 300)
 
 # ── 4. Avg Swing Speed vs wOBA (Post-2023 only) ───────────────────────────────
 slr_ss <- lm(woba ~ avg_swing_speed, data = post)
@@ -185,7 +204,7 @@ p4 <- ggplot(post, aes(x = avg_swing_speed, y = woba)) +
   theme_minimal()
 
 print(p4)
-ggsave("slr_swing_speed_wOBA.png", plot = p4, width = 8, height = 6, dpi = 300)
+ggsave("figures/part2_counts_and_skills/slr_swing_speed_wOBA.png", plot = p4, width = 8, height = 6, dpi = 300)
 
 cat("\nAll 4 plots exported as PNG.\n")
 
